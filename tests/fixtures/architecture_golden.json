@@ -1,0 +1,491 @@
+{
+  "false": {
+    "import": {
+      "assets": [
+        {
+          "id": 1,
+          "value": "198.51.100.27",
+          "type": "ip",
+          "notes": "found: pipeline discovery | status: Unknown",
+          "ports": [
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "HTTPS"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "value": "example.test",
+          "type": "domain",
+          "notes": "found: Target domain | status: Unknown",
+          "statusCode": 200
+        },
+        {
+          "id": 3,
+          "value": "api.example.test",
+          "type": "subdomain",
+          "notes": "found: pipeline discovery | status: Unknown",
+          "statusCode": 200
+        }
+      ],
+      "relations": [
+        {
+          "parentAssetId": 1,
+          "childAssetId": 2,
+          "relationType": "HOSTS",
+          "isPrimary": true
+        },
+        {
+          "parentAssetId": 2,
+          "childAssetId": 3,
+          "relationType": "HAS_SUBDOMAIN",
+          "isPrimary": true
+        },
+        {
+          "parentAssetId": 1,
+          "childAssetId": 3,
+          "relationType": "HOSTS",
+          "isPrimary": false
+        }
+      ],
+      "portBindings": [
+        {
+          "assetId": 2,
+          "ipAssetId": 1,
+          "port": 443,
+          "protocol": "tcp",
+          "bindingSource": "MANUAL"
+        },
+        {
+          "assetId": 3,
+          "ipAssetId": 1,
+          "port": 443,
+          "protocol": "tcp",
+          "bindingSource": "MANUAL"
+        }
+      ],
+      "unresolvedPorts": []
+    },
+    "pipeline": {
+      "summary": {
+        "mode": "ip-centric",
+        "assets-total": 2,
+        "domains-total": 1,
+        "subdomains-total": 1,
+        "direct-ip-inputs-total": 0,
+        "ip-groups-total": 1,
+        "unresolved-assets-total": 0,
+        "unmapped-assets-total": 0,
+        "ports-scanned": [
+          443
+        ],
+        "full-port-scan": false,
+        "port-state-filter": "open",
+        "cdncheck-enabled": true,
+        "cdncheck-matched-ip-groups": 0,
+        "ports-stage-ran-for-ip-groups": 1,
+        "httpx-stage-ran-for-targets": 2,
+        "ip-groups-skipped-by-cdn": 0,
+        "discovery-sources": {
+          "theHarvester": 2,
+          "certificate-transparency": 1
+        },
+        "discovered-assets-after-deduplication": 2,
+        "theharvester-enabled": true,
+        "theharvester-domain": "example.test",
+        "theharvester-source": "all",
+        "theharvester-return-code": 0,
+        "theharvester-raw-json": "<WORK>/raw.json",
+        "theharvester-converted-assets-total": 2,
+        "theharvester-api-key-sources-total": 0,
+        "theharvester-api-key-sources": [],
+        "theharvester-raw-keys": [],
+        "theharvester-normalized-counts": {
+          "emails": 0,
+          "hosts": 0,
+          "subdomains": 0,
+          "ips": 0,
+          "urls": 0,
+          "interesting-urls": 0,
+          "people": 0,
+          "linkedin": 0,
+          "twitter": 0,
+          "asns": 0,
+          "vhosts": 0,
+          "dns-records": 0,
+          "ports": 0,
+          "banners": 0,
+          "takeovers": 0,
+          "sources": 0
+        },
+        "theharvester-url-observations-total": 0,
+        "web-discovery": {
+          "enabled": false,
+          "page-depth": "5",
+          "artifact-depth": "1"
+        },
+        "ip-groups-skipped-by-cdncheck-unavailable": 0,
+        "resolved-ip-groups-total": 1
+      },
+      "ips": [
+        {
+          "ip": "198.51.100.27",
+          "input-ip-assets": [],
+          "domains": [
+            {
+              "target": "example.test",
+              "notes": "Target domain; theHarvester",
+              "result-httpx": [
+                {
+                  "url": "https://example.test/",
+                  "status-code": 200
+                }
+              ],
+              "availability-status": "available"
+            }
+          ],
+          "subdomains": [
+            {
+              "target": "api.example.test",
+              "notes": "theHarvester; certificate-transparency",
+              "result-httpx": [
+                {
+                  "url": "https://api.example.test/",
+                  "status-code": 200
+                }
+              ],
+              "availability-status": "available"
+            }
+          ],
+          "result-cdncheck": [
+            {
+              "type": "null",
+              "provider": "null"
+            }
+          ],
+          "result-ports": [
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "status": "open",
+              "service": "HTTPS"
+            }
+          ]
+        }
+      ],
+      "unresolved-assets": [],
+      "unmapped-assets": [],
+      "theharvester-url-observations": [],
+      "web-observations": {},
+      "asset-provenance": [],
+      "scope-admissions": {}
+    },
+    "console": "    ┌─[ PIPELINE 2/6 · WEB DISCOVERY / entry preparation (merge, DNS, normalization) ]\n    │\n    │  assets     : 2\n    │  dependency : ip -> domain -> subdomain\n    │  command    : internal Python normalization + socket.getaddrinfo(host)\n    │\n    │  processed         : 2/2\n    │  total-ip          : 0\n    │  total-domain      : 1\n    │  total-subdomain   : 1\n    │  total-url         : 0\n    │  unique-ip-groups  : 1\n    │  unresolved-assets : 0\n    │\n    └─\n\n    ┌─[ PIPELINE 2/6 · WEB DISCOVERY / entry validation ]\n    │\n    │  targets       : 2\n    │  status-filter : all\n    │  workers       : 1\n    │  command       : httpx -json -probe -status-code -ip -location -fr -include-chain -silent\n    │\n    │  processed     : 2/2\n    │  errors        : 0\n    │  status-marked : 0\n    │\n    └─\n\n    ┌─[ PIPELINE 4/6 · ASSET RELATION GRAPH ]\n    │\n    │  ip-groups      : 1\n    │  domains        : 1\n    │  subdomains     : 1\n    │  web-candidates : 0\n    │  relation       : IP -> Domain -> Subdomain\n    │\n    └─\n\n    ┌─[ PIPELINE 5/6 · IP enrichment / cdncheck ]\n    │\n    │  ips     : 1\n    │  workers : 1\n    │\n    │  processed : 1/1\n    │  errors    : 0\n    │\n    └─\n\n    ┌─[ PIPELINE 5/6 · IP enrichment / nmap ]\n    │\n    │  scan-ips    : 1\n    │  skipped-cdn : 0\n    │  ports       : 443\n    │  workers     : 1\n    │  command     : fake -Pn -n -sV -T4 --max-retries 2 --host-timeout 10m -p 443 -oX - '<ip>'\n    │\n    │  processed : 1/1\n    │  errors    : 0\n    │\n    └─\n\n    ┌─[ PIPELINE 6/6 · REPORT GENERATION ]\n    │\n    │  assets        : normalized\n    │  relations     : generated\n    │  port-bindings : generated\n    │  format        : assets + relations + portBindings + unresolvedPorts\n    │\n    └─\n\n",
+    "calls": [
+      [
+        "passive",
+        "theHarvester"
+      ],
+      [
+        "passive",
+        "ct"
+      ],
+      [
+        "dns",
+        "example.test"
+      ],
+      [
+        "dns",
+        "api.example.test"
+      ],
+      [
+        "httpx",
+        "example.test"
+      ],
+      [
+        "httpx",
+        "api.example.test"
+      ],
+      [
+        "cdncheck",
+        "198.51.100.27"
+      ],
+      [
+        "nmap",
+        "198.51.100.27"
+      ]
+    ]
+  },
+  "true": {
+    "import": {
+      "assets": [
+        {
+          "id": 1,
+          "value": "198.51.100.27",
+          "type": "ip",
+          "notes": "found: pipeline discovery | status: Unknown",
+          "ports": [
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "HTTPS"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "value": "example.test",
+          "type": "domain",
+          "notes": "found: Target domain | status: Unknown",
+          "statusCode": 200
+        },
+        {
+          "id": 3,
+          "value": "api.example.test",
+          "type": "subdomain",
+          "notes": "found: pipeline discovery | status: Unknown",
+          "statusCode": 200
+        },
+        {
+          "id": 4,
+          "value": "new.example.test",
+          "type": "subdomain",
+          "notes": "found: pipeline discovery | status: Unknown",
+          "statusCode": 200
+        }
+      ],
+      "relations": [
+        {
+          "parentAssetId": 1,
+          "childAssetId": 2,
+          "relationType": "HOSTS",
+          "isPrimary": true
+        },
+        {
+          "parentAssetId": 2,
+          "childAssetId": 3,
+          "relationType": "HAS_SUBDOMAIN",
+          "isPrimary": true
+        },
+        {
+          "parentAssetId": 1,
+          "childAssetId": 3,
+          "relationType": "HOSTS",
+          "isPrimary": false
+        },
+        {
+          "parentAssetId": 2,
+          "childAssetId": 4,
+          "relationType": "HAS_SUBDOMAIN",
+          "isPrimary": true
+        },
+        {
+          "parentAssetId": 1,
+          "childAssetId": 4,
+          "relationType": "HOSTS",
+          "isPrimary": false
+        }
+      ],
+      "portBindings": [
+        {
+          "assetId": 2,
+          "ipAssetId": 1,
+          "port": 443,
+          "protocol": "tcp",
+          "bindingSource": "MANUAL"
+        },
+        {
+          "assetId": 3,
+          "ipAssetId": 1,
+          "port": 443,
+          "protocol": "tcp",
+          "bindingSource": "MANUAL"
+        },
+        {
+          "assetId": 4,
+          "ipAssetId": 1,
+          "port": 443,
+          "protocol": "tcp",
+          "bindingSource": "MANUAL"
+        }
+      ],
+      "unresolvedPorts": []
+    },
+    "pipeline": {
+      "summary": {
+        "mode": "ip-centric",
+        "assets-total": 2,
+        "domains-total": 1,
+        "subdomains-total": 2,
+        "direct-ip-inputs-total": 0,
+        "ip-groups-total": 1,
+        "unresolved-assets-total": 0,
+        "unmapped-assets-total": 0,
+        "ports-scanned": [
+          443
+        ],
+        "full-port-scan": false,
+        "port-state-filter": "open",
+        "cdncheck-enabled": true,
+        "cdncheck-matched-ip-groups": 0,
+        "ports-stage-ran-for-ip-groups": 1,
+        "httpx-stage-ran-for-targets": 3,
+        "ip-groups-skipped-by-cdn": 0,
+        "discovery-sources": {
+          "theHarvester": 2,
+          "certificate-transparency": 1,
+          "dns-bruteforce": 1
+        },
+        "discovered-assets-after-deduplication": 3,
+        "theharvester-enabled": true,
+        "theharvester-domain": "example.test",
+        "theharvester-source": "all",
+        "theharvester-return-code": 0,
+        "theharvester-raw-json": "<WORK>/raw.json",
+        "theharvester-converted-assets-total": 2,
+        "theharvester-api-key-sources-total": 0,
+        "theharvester-api-key-sources": [],
+        "theharvester-raw-keys": [],
+        "theharvester-normalized-counts": {
+          "emails": 0,
+          "hosts": 0,
+          "subdomains": 0,
+          "ips": 0,
+          "urls": 0,
+          "interesting-urls": 0,
+          "people": 0,
+          "linkedin": 0,
+          "twitter": 0,
+          "asns": 0,
+          "vhosts": 0,
+          "dns-records": 0,
+          "ports": 0,
+          "banners": 0,
+          "takeovers": 0,
+          "sources": 0
+        },
+        "theharvester-url-observations-total": 0,
+        "web-discovery": {
+          "enabled": false,
+          "page-depth": "5",
+          "artifact-depth": "1"
+        },
+        "ip-groups-skipped-by-cdncheck-unavailable": 0,
+        "resolved-ip-groups-total": 1
+      },
+      "ips": [
+        {
+          "ip": "198.51.100.27",
+          "input-ip-assets": [],
+          "domains": [
+            {
+              "target": "example.test",
+              "notes": "Target domain; theHarvester",
+              "result-httpx": [
+                {
+                  "url": "https://example.test/",
+                  "status-code": 200
+                }
+              ],
+              "availability-status": "available"
+            }
+          ],
+          "subdomains": [
+            {
+              "target": "api.example.test",
+              "notes": "theHarvester; certificate-transparency",
+              "result-httpx": [
+                {
+                  "url": "https://api.example.test/",
+                  "status-code": 200
+                }
+              ],
+              "availability-status": "available"
+            },
+            {
+              "target": "new.example.test",
+              "result-httpx": [
+                {
+                  "url": "https://new.example.test/",
+                  "status-code": 200
+                }
+              ],
+              "availability-status": "available"
+            }
+          ],
+          "result-cdncheck": [
+            {
+              "type": "null",
+              "provider": "null"
+            }
+          ],
+          "result-ports": [
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "status": "open",
+              "service": "HTTPS"
+            }
+          ]
+        }
+      ],
+      "unresolved-assets": [],
+      "unmapped-assets": [],
+      "theharvester-url-observations": [],
+      "web-observations": {},
+      "asset-provenance": [],
+      "scope-admissions": {}
+    },
+    "console": "    ┌─[ PIPELINE 2/6 · WEB DISCOVERY / entry preparation (merge, DNS, normalization) ]\n    │\n    │  assets     : 2\n    │  dependency : ip -> domain -> subdomain\n    │  command    : internal Python normalization + socket.getaddrinfo(host)\n    │\n    │  processed         : 2/2\n    │  total-ip          : 0\n    │  total-domain      : 1\n    │  total-subdomain   : 1\n    │  total-url         : 0\n    │  unique-ip-groups  : 1\n    │  unresolved-assets : 0\n    │\n    └─\n\n    ┌─[ PIPELINE 2/6 · WEB DISCOVERY / entry validation ]\n    │\n    │  targets       : 2\n    │  status-filter : all\n    │  workers       : 1\n    │  command       : httpx -json -probe -status-code -ip -location -fr -include-chain -silent\n    │\n    │  processed     : 2/2\n    │  errors        : 0\n    │  status-marked : 0\n    │\n    └─\n\n    ┌─[ PIPELINE 3/6 · ACTIVE DNS DISCOVERY / entry validation ]\n    │\n    │  targets : 1\n    │  workers : 1\n    │\n    │  processed     : 1/1\n    │  errors        : 0\n    │  status-marked : 0\n    │\n    └─\n\n    ┌─[ PIPELINE 4/6 · ASSET RELATION GRAPH ]\n    │\n    │  ip-groups      : 1\n    │  domains        : 1\n    │  subdomains     : 2\n    │  web-candidates : 1\n    │  relation       : IP -> Domain -> Subdomain\n    │\n    └─\n\n    ┌─[ PIPELINE 5/6 · IP enrichment / cdncheck ]\n    │\n    │  ips     : 1\n    │  workers : 1\n    │\n    │  processed : 1/1\n    │  errors    : 0\n    │\n    └─\n\n    ┌─[ PIPELINE 5/6 · IP enrichment / nmap ]\n    │\n    │  scan-ips    : 1\n    │  skipped-cdn : 0\n    │  ports       : 443\n    │  workers     : 1\n    │  command     : fake -Pn -n -sV -T4 --max-retries 2 --host-timeout 10m -p 443 -oX - '<ip>'\n    │\n    │  processed : 1/1\n    │  errors    : 0\n    │\n    └─\n\n    ┌─[ PIPELINE 6/6 · REPORT GENERATION ]\n    │\n    │  assets        : normalized\n    │  relations     : generated\n    │  port-bindings : generated\n    │  format        : assets + relations + portBindings + unresolvedPorts\n    │\n    └─\n\n",
+    "calls": [
+      [
+        "passive",
+        "theHarvester"
+      ],
+      [
+        "passive",
+        "ct"
+      ],
+      [
+        "dns",
+        "example.test"
+      ],
+      [
+        "dns",
+        "api.example.test"
+      ],
+      [
+        "httpx",
+        "example.test"
+      ],
+      [
+        "httpx",
+        "api.example.test"
+      ],
+      [
+        "active",
+        "mock-gobuster"
+      ],
+      [
+        "dns",
+        "new.example.test"
+      ],
+      [
+        "httpx",
+        "new.example.test"
+      ],
+      [
+        "cdncheck",
+        "198.51.100.27"
+      ],
+      [
+        "nmap",
+        "198.51.100.27"
+      ]
+    ]
+  }
+}

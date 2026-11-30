@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recon-attack-surface-discovery"
+version = "2.1.0"
+description = "Cross-platform reconnaissance pipeline that exports Pentester Dashboard Recon JSON."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Recon-Attack-Surface-Discovery contributors"}]
+dependencies = []
+
+[project.scripts]
+recon-attack-surface-discovery = "recon_attack_surface_discovery.app.bootstrap:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
