@@ -1,6 +1,7 @@
 # Recon-Attack-Surface-Discovery
 
-<img width="1672" height="1003" alt="preview-recon" src="https://github.com/user-attachments/assets/9ca2875c-0c84-4940-ae81-c98a891cc87d" />
+<img width="1672" height="1003" alt="preview-recon-final" src="https://github.com/user-attachments/assets/34044e4d-84fe-4bc1-9e12-3712fad883a9" />
+
 
 
 Recon-Attack-Surface-Discovery is a cross-platform CLI tool for automated attack surface discovery.
